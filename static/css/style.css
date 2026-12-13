@@ -3,7 +3,7 @@
     --card-bg: #161b22;
     --text: #c9d1d9;
     --text-muted: #8b949e;
-    --accent: #58a6ff;
+    --accent: #58a6ff; /* Default fallback before JS loads */
     --border: #30363d;
 }
 
@@ -17,12 +17,9 @@ body {
     padding: 2rem 1rem;
 }
 
-/* Layout */
 .container {
     max-width: 900px;
     margin: 0 auto;
-    position: relative;
-    z-index: 1;
 }
 
 /* Header */
@@ -42,6 +39,7 @@ body {
     border-radius: 50%;
     border: 3px solid var(--accent);
     margin-bottom: 1rem;
+    /* Added border-color transition */
     transition: transform 0.3s ease, border-color 0.4s ease-in-out;
 }
 
@@ -89,6 +87,7 @@ body {
     padding: 1.25rem;
     display: flex;
     flex-direction: column;
+    /* Updated border-color transition to match accent */
     transition: border-color 0.4s ease-in-out, transform 0.2s ease;
 }
 
@@ -105,6 +104,7 @@ body {
 .repo-card h3 a {
     color: var(--accent);
     text-decoration: none;
+    /* Added color transition for links */
     transition: color 0.4s ease-in-out;
 }
 
@@ -134,25 +134,4 @@ body {
     color: #f85149;
     grid-column: 1 / -1;
     padding: 2rem;
-}
-
-/* Ambient Blobs Background */
-.blob-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 0;
-    overflow: hidden;
-    pointer-events: none;
-    will-change: transform;
-}
-
-.blob {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.45;
-    mix-blend-mode: screen;
 }
