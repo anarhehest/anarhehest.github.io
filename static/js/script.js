@@ -53,19 +53,6 @@ async function fetchWithCache(url, cacheKey) {
     return data;
 }
 
-// --- Random color cycling for username and accent ---
-function startColorCycle() {
-    const nameEl = document.getElementById('user-name');
-    if (!nameEl) return;
-
-    setInterval(() => {
-        const hue = Math.floor(Math.random() * 360);
-        const newColor = `hsl(${hue}, 70%, 65%)`;
-        nameEl.style.color = newColor;
-        document.documentElement.style.setProperty('--accent', newColor);
-    }, 500);
-}
-
 // --- Main loader ---
 async function loadProfile() {
     try {
